@@ -1,0 +1,892 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="customers-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+
+        <div>
+
+            <div class="eyebrow">
+                CUSTOMER MANAGEMENT
+            </div>
+
+            <h1>
+                Customers
+            </h1>
+
+            <p>
+                View existing customers and AI-generated churn predictions separately.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SEARCH
+    ====================================================== -->
+
+    <div class="search-card">
+
+        <form
+            method="GET"
+            action="{{ url_for('customers.customers') }}"
+        >
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search customer ID, platform, plan, risk..."
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+                {% if search %}
+
+                <a
+                    href="{{ url_for('customers.customers') }}"
+                    class="clear-btn"
+                >
+                    Clear
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =====================================================
+         SUMMARY
+    ====================================================== -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                👥
+            </div>
+
+            <div>
+
+                <div class="summary-label">
+                    Original Customers
+                </div>
+
+                <div class="summary-value">
+                    {{ total_customers }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <div class="summary-label">
+                    AI Predictions
+                </div>
+
+                <div class="summary-value">
+                    {{ total_predicted }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if error_message %}
+
+    <div class="error-box">
+        {{ error_message }}
+    </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         ORIGINAL CUSTOMERS
+    ====================================================== -->
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-title">
+                Existing Customers
+            </div>
+
+            <div class="section-subtitle">
+                Customers from the original OTT dataset
+            </div>
+
+        </div>
+
+        <div class="section-count">
+            {{ total_customers }}
+        </div>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Age
+                        </th>
+
+                        <th>
+                            Gender
+                        </th>
+
+                        <th>
+                            Platform
+                        </th>
+
+                        <th>
+                            Plan
+                        </th>
+
+                        <th>
+                            Churn
+                        </th>
+
+                        <th>
+                            Source
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for customer in customers %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="customer-cell">
+
+                                <div class="avatar">
+
+                                    {{ customer.name[:1]|upper }}
+
+                                </div>
+
+                                <div>
+
+                                    <div class="customer-name">
+
+                                        {{ customer.name }}
+
+                                    </div>
+
+                                    <div class="customer-id">
+
+                                        {{ customer.customer_id }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            {{ customer.age }}
+                        </td>
+
+
+                        <td>
+                            {{ customer.gender }}
+                        </td>
+
+
+                        <td>
+                            {{ customer.platform }}
+                        </td>
+
+
+                        <td>
+                            {{ customer.plan }}
+                        </td>
+
+
+                        <td>
+
+                            {% if customer.churn|lower in [
+                                "yes",
+                                "1",
+                                "true",
+                                "churn",
+                                "churned"
+                            ] %}
+
+                                <span class="badge danger">
+                                    Churned
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge success">
+                                    Active
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="source-badge original">
+                                Original
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="empty-state"
+                        >
+
+                            No original customers found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         AI PREDICTED CUSTOMERS
+    ====================================================== -->
+
+    <div class="section-header predicted-header">
+
+        <div>
+
+            <div class="section-title">
+
+                AI Predicted Customers
+
+            </div>
+
+            <div class="section-subtitle">
+
+                Customers created through the Prediction page
+
+            </div>
+
+        </div>
+
+        <div class="section-count ai-count">
+
+            {{ total_predicted }}
+
+        </div>
+
+    </div>
+
+
+    <div class="table-card ai-table">
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Platform
+                        </th>
+
+                        <th>
+                            Plan
+                        </th>
+
+                        <th>
+                            Prediction
+                        </th>
+
+                        <th>
+                            Probability
+                        </th>
+
+                        <th>
+                            Risk
+                        </th>
+
+                        <th>
+                            Source
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for customer in predicted_customers %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="customer-cell">
+
+                                <div class="avatar ai-avatar">
+
+                                    {{ customer.name[:1]|upper }}
+
+                                </div>
+
+                                <div>
+
+                                    <div class="customer-name">
+
+                                        {{ customer.name }}
+
+                                    </div>
+
+                                    <div class="customer-id">
+
+                                        {{ customer.customer_id }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            {{ customer.platform }}
+                        </td>
+
+
+                        <td>
+                            {{ customer.plan }}
+                        </td>
+
+
+                        <td>
+
+                            {% if customer.prediction|lower in [
+                                "yes",
+                                "1",
+                                "true",
+                                "churn",
+                                "churned"
+                            ] %}
+
+                                <span class="badge danger">
+                                    Churn
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge success">
+                                    No Churn
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if customer.probability %}
+
+                                {{ customer.probability }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if customer.risk_level == "High Risk" %}
+
+                                <span class="badge danger">
+                                    High Risk
+                                </span>
+
+                            {% elif customer.risk_level == "Medium Risk" %}
+
+                                <span class="badge warning">
+                                    Medium Risk
+                                </span>
+
+                            {% elif customer.risk_level == "Low Risk" %}
+
+                                <span class="badge success">
+                                    Low Risk
+                                </span>
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="source-badge ai">
+                                AI Prediction
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="empty-state"
+                        >
+
+                            <div class="empty-icon">
+                                🤖
+                            </div>
+
+                            <strong>
+                                No AI predictions yet
+                            </strong>
+
+                            <p>
+                                Go to the Prediction page and run a customer prediction.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.customers-page {
+    padding: 30px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    opacity: 0.65;
+}
+
+.page-header h1 {
+    margin: 5px 0;
+    font-size: 34px;
+}
+
+.page-header p {
+    margin: 0;
+    opacity: 0.7;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-card {
+    padding: 18px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-wrapper input {
+    flex: 1;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(0,0,0,0.15);
+    color: inherit;
+    outline: none;
+}
+
+.search-wrapper button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.clear-btn {
+    padding: 13px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    background: rgba(255,255,255,0.08);
+    color: inherit;
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.summary-icon {
+    font-size: 28px;
+}
+
+.summary-label {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.summary-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 14px;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+.section-count {
+    min-width: 42px;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    font-weight: 800;
+}
+
+.ai-count {
+    background: rgba(100,120,255,0.18);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-card {
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 40px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: rgba(255,255,255,0.06);
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    opacity: 0.65;
+}
+
+td {
+    padding: 15px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,0.035);
+}
+
+
+/* =========================================================
+   CUSTOMER
+========================================================= */
+
+.customer-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    background: rgba(255,255,255,0.1);
+}
+
+.ai-avatar {
+    background: rgba(100,120,255,0.2);
+}
+
+.customer-name {
+    font-weight: 700;
+}
+
+.customer-id {
+    font-size: 11px;
+    opacity: 0.55;
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge,
+.source-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.success {
+    background: rgba(46, 204, 113, 0.14);
+}
+
+.danger {
+    background: rgba(231, 76, 60, 0.14);
+}
+
+.warning {
+    background: rgba(241, 196, 15, 0.14);
+}
+
+.source-badge.original {
+    background: rgba(255,255,255,0.08);
+}
+
+.source-badge.ai {
+    background: rgba(100,120,255,0.18);
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 45px !important;
+    opacity: 0.7;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-box {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    background: rgba(231,76,60,0.15);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .customers-page {
+        padding: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .search-wrapper input {
+        width: 100%;
+        flex: auto;
+    }
+
+}
+
+</style>
+
+{% endblock %}

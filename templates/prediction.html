@@ -1,0 +1,551 @@
+{% extends "base.html" %}
+
+{% block title %}
+Churn Prediction
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+```
+<!-- PAGE HEADER -->
+<div class="mb-4">
+
+    <h2 class="fw-bold">
+        <i class="fa-solid fa-robot me-2"></i>
+        AI Churn Prediction
+    </h2>
+
+    <p class="text-muted mb-0">
+        Enter customer details to predict churn risk.
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+    <!-- ========================================= -->
+    <!-- INPUT CARD -->
+    <!-- ========================================= -->
+
+    <div class="col-xl-7">
+
+        <div class="glass-card">
+
+            <div class="card-header-custom">
+
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        <i class="fa-solid fa-user-input me-2"></i>
+                        Customer Information
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        Enter the required 10 customer details.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('prediction.prediction') }}"
+                class="mt-4"
+            >
+
+                <div class="row g-3">
+
+
+                    <!-- CUSTOMER ID -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Customer ID
+                        </label>
+
+                        <input
+                            type="text"
+                            name="Customer_ID"
+                            class="form-control"
+                            placeholder="Example: CUST0001"
+                            value="{{ form_data.Customer_ID if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- AGE -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            name="Age"
+                            class="form-control"
+                            placeholder="Enter age"
+                            value="{{ form_data.Age if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- GENDER -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Gender
+                        </label>
+
+                        <select
+                            name="Gender"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- OTT PLATFORM -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            OTT Platform
+                        </label>
+
+                        <select
+                            name="OTT_Platform"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                Select Platform
+                            </option>
+
+                            <option value="Netflix">
+                                Netflix
+                            </option>
+
+                            <option value="Amazon Prime">
+                                Amazon Prime
+                            </option>
+
+                            <option value="Disney+">
+                                Disney+
+                            </option>
+
+                            <option value="Hotstar">
+                                Hotstar
+                            </option>
+
+                            <option value="Zee5">
+                                Zee5
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SUBSCRIPTION PLAN -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Subscription Plan
+                        </label>
+
+                        <select
+                            name="Subscription_Plan"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                Select Plan
+                            </option>
+
+                            <option value="Basic">
+                                Basic
+                            </option>
+
+                            <option value="Standard">
+                                Standard
+                            </option>
+
+                            <option value="Premium">
+                                Premium
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MONTHLY FEE -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Monthly Fee
+                        </label>
+
+                        <input
+                            type="number"
+                            name="Monthly_Fee"
+                            class="form-control"
+                            placeholder="Enter monthly fee"
+                            value="{{ form_data.Monthly_Fee if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TENURE -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Subscription Tenure
+                            <small class="text-muted">
+                                (Months)
+                            </small>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="Subscription_Tenure_Months"
+                            class="form-control"
+                            placeholder="Enter tenure"
+                            value="{{ form_data.Subscription_Tenure_Months if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- WATCH HOURS -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Avg. Watch Hours / Week
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            name="Avg_Watch_Hours_Per_Week"
+                            class="form-control"
+                            placeholder="Example: 12"
+                            value="{{ form_data.Avg_Watch_Hours_Per_Week if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- LOGIN FREQUENCY -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Login Frequency / Week
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            name="Login_Frequency_Per_Week"
+                            class="form-control"
+                            placeholder="Example: 5"
+                            value="{{ form_data.Login_Frequency_Per_Week if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DAYS SINCE LOGIN -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Days Since Last Login
+                        </label>
+
+                        <input
+                            type="number"
+                            name="Days_Since_Last_Login"
+                            class="form-control"
+                            placeholder="Example: 3"
+                            value="{{ form_data.Days_Since_Last_Login if form_data else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ERROR -->
+
+                {% if error %}
+
+                <div class="alert alert-danger mt-4">
+
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- BUTTON -->
+
+                <div class="mt-4">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary prediction-btn"
+                    >
+
+                        <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+
+                        Predict Churn
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- RESULT CARD -->
+    <!-- ========================================= -->
+
+    <div class="col-xl-5">
+
+        <div class="glass-card result-card">
+
+            <h5 class="fw-bold mb-4">
+
+                <i class="fa-solid fa-chart-line me-2"></i>
+
+                Prediction Result
+
+            </h5>
+
+
+            {% if prediction %}
+
+                <div class="prediction-result">
+
+
+                    <!-- RESULT -->
+
+                    <div class="result-main mb-4">
+
+                        {% if prediction == "Yes" %}
+
+                            <div class="result-icon danger">
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            </div>
+
+                            <h3 class="fw-bold text-danger mt-3">
+                                High Churn Risk
+                            </h3>
+
+                            <p class="text-muted">
+                                This customer is likely to churn.
+                            </p>
+
+                        {% else %}
+
+                            <div class="result-icon success">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            </div>
+
+                            <h3 class="fw-bold text-success mt-3">
+                                Low Churn Risk
+                            </h3>
+
+                            <p class="text-muted">
+                                This customer is likely to remain active.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PROBABILITY -->
+
+                    {% if probability is not none %}
+
+                    <div class="result-stat">
+
+                        <div>
+
+                            <span class="text-muted">
+                                Churn Probability
+                            </span>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ probability }}%
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-percent"></i>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- RISK -->
+
+                    <div class="result-stat">
+
+                        <div>
+
+                            <span class="text-muted">
+                                Risk Level
+                            </span>
+
+                            <h5 class="fw-bold mb-0">
+
+                                {{ risk_level }}
+
+                            </h5>
+
+                        </div>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <!-- CUSTOMER -->
+
+                    {% if customer_id %}
+
+                    <div class="result-stat">
+
+                        <div>
+
+                            <span class="text-muted">
+                                Customer
+                            </span>
+
+                            <h6 class="fw-bold mb-0">
+                                {{ customer_id }}
+                            </h6>
+
+                        </div>
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- RECOMMENDATION -->
+
+                    {% if recommendation %}
+
+                    <div class="recommendation-box mt-4">
+
+                        <h6 class="fw-bold">
+
+                            <i class="fa-solid fa-lightbulb me-2"></i>
+
+                            Retention Recommendation
+
+                        </h6>
+
+                        <p class="mb-0 text-muted">
+                            {{ recommendation }}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-result">
+
+                    <div class="result-icon neutral">
+
+                        <i class="fa-solid fa-robot"></i>
+
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        Ready for Prediction
+                    </h5>
+
+                    <p class="text-muted">
+                        Enter customer information and click
+                        <strong>Predict Churn</strong> to see
+                        the AI prediction.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

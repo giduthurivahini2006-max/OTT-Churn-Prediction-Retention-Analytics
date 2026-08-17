@@ -1,0 +1,4 @@
+Customer_ID,Age,Gender,OTT_Platform,Subscription_Plan,Monthly_Fee,Subscription_Tenure_Months,Avg_Watch_Hours_Per_Week,Login_Frequency_Per_Week,Days_Since_Last_Login,Customer_Satisfaction,Engagement_Score,Churn,Churn_Probability,Risk_Level,Reason_1,Reason_2,Reason_3,Suggested_Retention_Action,Prediction,Recommendation,Prediction_Date,Prediction_Time
+vahini,19,Female,Hotstar,Premium,499.0,12,10.0,6.0,1,5.0,50.0,No,30.5,Low,General customer behavior indicates possible churn,General customer behavior indicates possible churn,General customer behavior indicates possible churn,Maintain regular engagement with new content and reward loyalty.,,,,
+vasantha,19,Female,Amazon Prime,Standard,499.0,12,14.0,6.0,2,,,,34.0,Low Risk,,,,,No,Customer appears stable. Continue regular engagement.,2026-08-14,13:43:00
+kavya,20,Female,Netflix,Basic,199.0,1,5.0,5.0,3,,,,62.5,Medium Risk,,,,,Yes,Increase customer engagement with personalized content and offers.,,

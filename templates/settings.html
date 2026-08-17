@@ -1,0 +1,1128 @@
+{% extends "base.html" %}
+
+{% block title %}
+Settings | OTT Churn Analytics
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+
+    /* =========================================================
+       SETTINGS PAGE
+    ========================================================= */
+
+    .settings-page {
+        width: 100%;
+        min-height: calc(100vh - 70px);
+        padding: 28px;
+        box-sizing: border-box;
+    }
+
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .settings-header {
+        margin-bottom: 24px;
+    }
+
+    .settings-header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: #172033;
+    }
+
+    .settings-header p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: #707b90;
+    }
+
+
+    /* =========================================================
+       MAIN CONTAINER
+    ========================================================= */
+
+    .settings-container {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 20px;
+        max-width: 1150px;
+    }
+
+
+    /* =========================================================
+       SETTINGS MENU
+    ========================================================= */
+
+    .settings-menu {
+        background: rgba(255,255,255,0.68);
+        border: 1px solid rgba(120,140,180,0.18);
+        border-radius: 18px;
+        padding: 12px;
+        height: fit-content;
+
+        box-shadow:
+            0 8px 25px rgba(70,80,120,0.07);
+    }
+
+
+    .settings-menu-item {
+        width: 100%;
+        border: none;
+        background: transparent;
+        padding: 13px 14px;
+        border-radius: 11px;
+        text-align: left;
+        font-size: 13px;
+        color: #5f6b80;
+        cursor: pointer;
+        margin-bottom: 5px;
+        transition: 0.2s;
+    }
+
+
+    .settings-menu-item:hover {
+        background: rgba(35,120,255,0.08);
+        color: #2378ff;
+    }
+
+
+    .settings-menu-item.active {
+        background: rgba(35,120,255,0.12);
+        color: #2378ff;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+       CONTENT
+    ========================================================= */
+
+    .settings-content {
+        background: rgba(255,255,255,0.68);
+        border: 1px solid rgba(120,140,180,0.18);
+        border-radius: 18px;
+        padding: 26px;
+        min-height: 480px;
+
+        box-shadow:
+            0 8px 25px rgba(70,80,120,0.07);
+
+        box-sizing: border-box;
+    }
+
+
+    .settings-section {
+        display: none;
+    }
+
+
+    .settings-section.active {
+        display: block;
+    }
+
+
+    .section-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #202a3b;
+    }
+
+
+    .section-description {
+        margin: 6px 0 24px;
+        font-size: 13px;
+        color: #788398;
+    }
+
+
+    /* =========================================================
+       FORM
+    ========================================================= */
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+
+    .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #59667c;
+    }
+
+
+    .settings-input,
+    .settings-select {
+        width: 100%;
+        padding: 12px 13px;
+        box-sizing: border-box;
+
+        border: 1px solid rgba(120,140,180,0.22);
+        border-radius: 10px;
+
+        background: rgba(255,255,255,0.82);
+        color: #263146;
+
+        font-size: 13px;
+        outline: none;
+    }
+
+
+    .settings-input:focus,
+    .settings-select:focus {
+        border-color: #2378ff;
+
+        box-shadow:
+            0 0 0 3px rgba(35,120,255,0.08);
+    }
+
+
+    /* =========================================================
+       SETTING ROW
+    ========================================================= */
+
+    .setting-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 20px;
+        padding: 17px 0;
+
+        border-bottom:
+            1px solid rgba(120,140,180,0.12);
+    }
+
+
+    .setting-row:last-child {
+        border-bottom: none;
+    }
+
+
+    .setting-info h4 {
+        margin: 0;
+        font-size: 14px;
+        color: #263146;
+    }
+
+
+    .setting-info p {
+        margin: 5px 0 0;
+        font-size: 12px;
+        color: #8993a5;
+    }
+
+
+    /* =========================================================
+       TOGGLE
+    ========================================================= */
+
+    .toggle {
+        position: relative;
+        width: 46px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+
+    .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+
+    .slider {
+        position: absolute;
+        inset: 0;
+
+        cursor: pointer;
+
+        background: #cbd2df;
+        border-radius: 20px;
+
+        transition: 0.25s;
+    }
+
+
+    .slider::before {
+        content: "";
+
+        position: absolute;
+
+        width: 18px;
+        height: 18px;
+
+        left: 3px;
+        top: 3px;
+
+        background: white;
+        border-radius: 50%;
+
+        transition: 0.25s;
+
+        box-shadow:
+            0 2px 5px rgba(0,0,0,0.15);
+    }
+
+
+    .toggle input:checked + .slider {
+        background: #2378ff;
+    }
+
+
+    .toggle input:checked + .slider::before {
+        transform: translateX(22px);
+    }
+
+
+    /* =========================================================
+       SAVE BUTTON
+    ========================================================= */
+
+    .save-button {
+        margin-top: 8px;
+
+        border: none;
+
+        padding: 11px 22px;
+
+        border-radius: 10px;
+
+        background: #2378ff;
+        color: white;
+
+        font-size: 13px;
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+    }
+
+
+    .save-button:hover {
+        transform: translateY(-1px);
+        opacity: 0.92;
+    }
+
+
+    /* =========================================================
+       SUCCESS MESSAGE
+    ========================================================= */
+
+    .success-message {
+        display: none;
+
+        margin-top: 15px;
+
+        padding: 11px 14px;
+
+        border-radius: 9px;
+
+        background: rgba(35,180,110,0.10);
+
+        border: 1px solid rgba(35,180,110,0.15);
+
+        color: #25865c;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+       SYSTEM INFORMATION
+    ========================================================= */
+
+    .system-card {
+        padding: 16px;
+        margin-top: 18px;
+
+        border-radius: 13px;
+
+        background: rgba(35,120,255,0.05);
+
+        border: 1px solid rgba(35,120,255,0.10);
+    }
+
+
+    .system-card-row {
+        display: flex;
+        justify-content: space-between;
+
+        padding: 9px 0;
+
+        border-bottom:
+            1px solid rgba(120,140,180,0.10);
+    }
+
+
+    .system-card-row:last-child {
+        border-bottom: none;
+    }
+
+
+    .system-card-label {
+        color: #788398;
+        font-size: 12px;
+    }
+
+
+    .system-card-value {
+        color: #263146;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 850px) {
+
+        .settings-container {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .settings-page {
+            padding: 18px;
+        }
+
+        .settings-content {
+            padding: 20px;
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================================
+     SETTINGS PAGE
+========================================================= -->
+
+<div class="settings-page">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="settings-header">
+
+        <h1>
+            Settings
+        </h1>
+
+        <p>
+            Manage your OTT Churn Analytics Platform preferences
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTAINER
+    ====================================================== -->
+
+    <div class="settings-container">
+
+
+        <!-- =================================================
+             LEFT SETTINGS MENU
+        ================================================== -->
+
+        <div class="settings-menu">
+
+
+            <!-- PROFILE -->
+
+            <button
+                type="button"
+                class="settings-menu-item active"
+                onclick="showSettingsSection('profile', this)"
+            >
+                👤 &nbsp; Profile
+            </button>
+
+
+            <!-- APPEARANCE -->
+
+            <button
+                type="button"
+                class="settings-menu-item"
+                onclick="showSettingsSection('appearance', this)"
+            >
+                🎨 &nbsp; Appearance
+            </button>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <button
+                type="button"
+                class="settings-menu-item"
+                onclick="showSettingsSection('notifications', this)"
+            >
+                🔔 &nbsp; Notifications
+            </button>
+
+
+            <!-- SYSTEM -->
+
+            <button
+                type="button"
+                class="settings-menu-item"
+                onclick="showSettingsSection('system', this)"
+            >
+                ⚙️ &nbsp; System
+            </button>
+
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT CONTENT
+        ================================================== -->
+
+        <div class="settings-content">
+
+
+            <!-- =================================================
+                 PROFILE
+            ================================================== -->
+
+            <div
+                id="profile"
+                class="settings-section active"
+            >
+
+                <h2 class="section-title">
+                    Profile Settings
+                </h2>
+
+                <p class="section-description">
+                    Manage your administrator profile information.
+                </p>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profileName"
+                        class="settings-input"
+                        value="Administrator"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="profileEmail"
+                        class="settings-input"
+                        value="admin@ottanalytics.com"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Role
+                    </label>
+
+                    <input
+                        type="text"
+                        class="settings-input"
+                        value="Administrator"
+                        readonly
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="save-button"
+                    onclick="saveProfile()"
+                >
+                    Save Changes
+                </button>
+
+
+                <div
+                    id="profileMessage"
+                    class="success-message"
+                >
+                    ✓ Profile settings saved successfully.
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 APPEARANCE
+            ================================================== -->
+
+            <div
+                id="appearance"
+                class="settings-section"
+            >
+
+                <h2 class="section-title">
+                    Appearance
+                </h2>
+
+                <p class="section-description">
+                    Customize your dashboard experience.
+                </p>
+
+
+                <!-- COMPACT DASHBOARD -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Compact Dashboard
+                        </h4>
+
+                        <p>
+                            Use a compact layout for dashboard components.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="compactMode"
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- SMOOTH ANIMATIONS -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Smooth Animations
+                        </h4>
+
+                        <p>
+                            Enable animations for charts and interface elements.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="animationMode"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 NOTIFICATIONS
+            ================================================== -->
+
+            <div
+                id="notifications"
+                class="settings-section"
+            >
+
+                <h2 class="section-title">
+                    Notifications
+                </h2>
+
+                <p class="section-description">
+                    Configure analytics and prediction notifications.
+                </p>
+
+
+                <!-- CHURN ALERTS -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Churn Alerts
+                        </h4>
+
+                        <p>
+                            Receive alerts when churn levels increase.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="churnAlerts"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- PREDICTION NOTIFICATIONS -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Prediction Notifications
+                        </h4>
+
+                        <p>
+                            Enable customer prediction notifications.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="predictionNotifications"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- REPORT NOTIFICATIONS -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Report Notifications
+                        </h4>
+
+                        <p>
+                            Notify when reports are generated.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="reportNotifications"
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SYSTEM
+            ================================================== -->
+
+            <div
+                id="system"
+                class="settings-section"
+            >
+
+                <h2 class="section-title">
+                    System Settings
+                </h2>
+
+                <p class="section-description">
+                    Manage analytics application configuration.
+                </p>
+
+
+                <!-- REFRESH INTERVAL -->
+
+                <div class="form-group">
+
+                    <label>
+                        Analytics Refresh
+                    </label>
+
+                    <select
+                        id="refreshInterval"
+                        class="settings-select"
+                    >
+
+                        <option value="manual">
+                            Manual
+                        </option>
+
+                        <option value="5">
+                            Every 5 minutes
+                        </option>
+
+                        <option value="15">
+                            Every 15 minutes
+                        </option>
+
+                        <option value="30">
+                            Every 30 minutes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- AUTO REFRESH -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Automatic Data Refresh
+                        </h4>
+
+                        <p>
+                            Refresh analytics information automatically.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="autoRefresh"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- DEBUG MODE -->
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <h4>
+                            Debug Information
+                        </h4>
+
+                        <p>
+                            Show technical information during development.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="debugMode"
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- SYSTEM INFORMATION -->
+
+                <div class="system-card">
+
+
+                    <div class="system-card-row">
+
+                        <span class="system-card-label">
+                            Application
+                        </span>
+
+                        <span class="system-card-value">
+                            OTT Churn Analytics
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-card-row">
+
+                        <span class="system-card-label">
+                            Platform
+                        </span>
+
+                        <span class="system-card-value">
+                            Flask
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-card-row">
+
+                        <span class="system-card-label">
+                            Environment
+                        </span>
+
+                        <span class="system-card-value">
+                            Development
+                        </span>
+
+                    </div>
+
+
+                    <div class="system-card-row">
+
+                        <span class="system-card-label">
+                            Status
+                        </span>
+
+                        <span class="system-card-value">
+                            Online
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================================================
+       SETTINGS SECTION SWITCH
+    ========================================================= */
+
+    function showSettingsSection(sectionId, clickedButton) {
+
+        const sections =
+            document.querySelectorAll(
+                ".settings-section"
+            );
+
+
+        sections.forEach(
+            function(section) {
+
+                section.classList.remove("active");
+
+            }
+        );
+
+
+        const buttons =
+            document.querySelectorAll(
+                ".settings-menu-item"
+            );
+
+
+        buttons.forEach(
+            function(button) {
+
+                button.classList.remove("active");
+
+            }
+        );
+
+
+        const selectedSection =
+            document.getElementById(sectionId);
+
+
+        if (selectedSection) {
+
+            selectedSection.classList.add("active");
+
+        }
+
+
+        if (clickedButton) {
+
+            clickedButton.classList.add("active");
+
+        }
+
+    }
+
+
+    /* =========================================================
+       SAVE PROFILE
+    ========================================================= */
+
+    function saveProfile() {
+
+        const name =
+            document.getElementById(
+                "profileName"
+            ).value;
+
+
+        const email =
+            document.getElementById(
+                "profileEmail"
+            ).value;
+
+
+        localStorage.setItem(
+            "ott_admin_name",
+            name
+        );
+
+
+        localStorage.setItem(
+            "ott_admin_email",
+            email
+        );
+
+
+        const message =
+            document.getElementById(
+                "profileMessage"
+            );
+
+
+        message.style.display = "block";
+
+
+        setTimeout(
+            function() {
+
+                message.style.display = "none";
+
+            },
+            2500
+        );
+
+    }
+
+
+    /* =========================================================
+       LOAD SAVED PROFILE
+    ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            const savedName =
+                localStorage.getItem(
+                    "ott_admin_name"
+                );
+
+
+            const savedEmail =
+                localStorage.getItem(
+                    "ott_admin_email"
+                );
+
+
+            if (savedName) {
+
+                document.getElementById(
+                    "profileName"
+                ).value = savedName;
+
+            }
+
+
+            if (savedEmail) {
+
+                document.getElementById(
+                    "profileEmail"
+                ).value = savedEmail;
+
+            }
+
+        }
+    );
+
+</script>
+
+
+{% endblock %}

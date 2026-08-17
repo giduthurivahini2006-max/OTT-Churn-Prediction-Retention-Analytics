@@ -1,0 +1,2099 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analytics | OTT Churn Intelligence
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =====================================================
+       PAGE
+    ===================================================== */
+
+    .advanced-analytics {
+
+        width: 100%;
+
+        padding: 26px 30px 50px;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    .analytics-hero {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    .analytics-eyebrow {
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        letter-spacing: 1.4px;
+
+        color: #6366f1;
+
+        margin-bottom: 7px;
+
+    }
+
+
+    .analytics-hero h1 {
+
+        margin: 0;
+
+        font-size: 30px;
+
+        font-weight: 800;
+
+        color: #172033;
+
+    }
+
+
+    .analytics-hero p {
+
+        margin: 7px 0 0;
+
+        color: #718096;
+
+        font-size: 14px;
+
+    }
+
+
+    .live-badge {
+
+        padding: 10px 16px;
+
+        border-radius: 30px;
+
+        background: rgba(99,102,241,0.09);
+
+        border: 1px solid rgba(99,102,241,0.16);
+
+        color: #5b5bd6;
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+    }
+
+
+    /* =====================================================
+       ERROR
+    ===================================================== */
+
+    .analytics-error {
+
+        padding: 14px 17px;
+
+        margin-bottom: 20px;
+
+        border-radius: 14px;
+
+        background: rgba(239,68,68,0.08);
+
+        border: 1px solid rgba(239,68,68,0.18);
+
+        color: #b42318;
+
+        font-size: 13px;
+
+    }
+
+
+    /* =====================================================
+       KPI
+    ===================================================== */
+
+    .analytics-kpi-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 16px;
+
+        margin-bottom: 24px;
+
+    }
+
+
+    .analytics-kpi {
+
+        padding: 20px;
+
+        min-height: 125px;
+
+        border-radius: 20px;
+
+        background:
+            rgba(255,255,255,0.68);
+
+        border:
+            1px solid
+            rgba(130,145,180,0.16);
+
+        box-shadow:
+            0 10px 30px
+            rgba(50,60,100,0.07);
+
+    }
+
+
+    .analytics-kpi-label {
+
+        font-size: 12px;
+
+        color: #758198;
+
+        font-weight: 600;
+
+    }
+
+
+    .analytics-kpi-value {
+
+        margin-top: 8px;
+
+        font-size: 27px;
+
+        font-weight: 800;
+
+        color: #1c2537;
+
+    }
+
+
+    .analytics-kpi-sub {
+
+        margin-top: 5px;
+
+        font-size: 11px;
+
+        color: #929bad;
+
+    }
+
+
+    /* =====================================================
+       SECTION
+    ===================================================== */
+
+    .analytics-section-title {
+
+        margin: 30px 0 15px;
+
+    }
+
+
+    .analytics-section-title h2 {
+
+        margin: 0;
+
+        font-size: 20px;
+
+        font-weight: 800;
+
+        color: #202a3b;
+
+    }
+
+
+    .analytics-section-title p {
+
+        margin: 5px 0 0;
+
+        font-size: 12px;
+
+        color: #7c879a;
+
+    }
+
+
+    /* =====================================================
+       CARDS
+    ===================================================== */
+
+    .analytics-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 20px;
+
+    }
+
+
+    .analytics-card {
+
+        min-width: 0;
+
+        padding: 20px;
+
+        border-radius: 22px;
+
+        background:
+            rgba(255,255,255,0.60);
+
+        border:
+            1px solid
+            rgba(130,145,180,0.16);
+
+        box-shadow:
+            0 10px 30px
+            rgba(50,60,100,0.06);
+
+    }
+
+
+    .analytics-card.full {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .analytics-card-header {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .analytics-card-icon {
+
+        width: 40px;
+
+        height: 40px;
+
+        border-radius: 12px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background:
+            rgba(99,102,241,0.10);
+
+        color: #6366f1;
+
+        font-size: 18px;
+
+    }
+
+
+    .analytics-card h3 {
+
+        margin: 0;
+
+        font-size: 17px;
+
+        color: #202a3b;
+
+    }
+
+
+    .analytics-card-description {
+
+        margin: 0 0 16px 52px;
+
+        color: #7a8598;
+
+        font-size: 12px;
+
+    }
+
+
+    .chart-box {
+
+        position: relative;
+
+        height: 300px;
+
+        width: 100%;
+
+    }
+
+
+    .chart-box.tall {
+
+        height: 340px;
+
+    }
+
+
+    canvas {
+
+        width: 100% !important;
+
+        height: 100% !important;
+
+    }
+
+
+    /* =====================================================
+       RISK MATRIX
+    ===================================================== */
+
+    .risk-matrix-wrapper {
+
+        position: relative;
+
+        height: 360px;
+
+        padding: 30px 35px 45px 55px;
+
+        box-sizing: border-box;
+
+    }
+
+
+    .risk-matrix {
+
+        width: 100%;
+
+        height: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        grid-template-rows:
+            1fr 1fr;
+
+        border:
+            1px solid
+            rgba(120,130,160,0.22);
+
+        border-radius: 14px;
+
+        overflow: hidden;
+
+    }
+
+
+    .risk-box {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 15px;
+
+        border:
+            1px solid
+            rgba(120,130,160,0.15);
+
+    }
+
+
+    .risk-box strong {
+
+        font-size: 25px;
+
+        color: #202a3b;
+
+    }
+
+
+    .risk-box span {
+
+        margin-top: 6px;
+
+        font-size: 11px;
+
+        color: #69758a;
+
+        font-weight: 600;
+
+    }
+
+
+    .risk-high-low {
+
+        background:
+            rgba(239,68,68,0.09);
+
+    }
+
+
+    .risk-high-high {
+
+        background:
+            rgba(245,158,11,0.10);
+
+    }
+
+
+    .risk-low-low {
+
+        background:
+            rgba(148,163,184,0.09);
+
+    }
+
+
+    .risk-low-high {
+
+        background:
+            rgba(34,197,94,0.09);
+
+    }
+
+
+    .risk-y-label {
+
+        position: absolute;
+
+        left: 0;
+
+        top: 50%;
+
+        transform:
+            translateY(-50%)
+            rotate(-90deg);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        color: #6b768a;
+
+    }
+
+
+    .risk-x-label {
+
+        position: absolute;
+
+        bottom: 5px;
+
+        left: 50%;
+
+        transform:
+            translateX(-50%);
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        color: #6b768a;
+
+    }
+
+
+    /* =====================================================
+       INSIGHT SECTION
+    ===================================================== */
+
+    .insight-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 20px;
+
+    }
+
+
+    .insight-panel {
+
+        padding: 22px;
+
+        border-radius: 20px;
+
+        background:
+            rgba(255,255,255,0.60);
+
+        border:
+            1px solid
+            rgba(130,145,180,0.16);
+
+        box-shadow:
+            0 10px 30px
+            rgba(50,60,100,0.06);
+
+    }
+
+
+    .insight-panel h3 {
+
+        margin: 0 0 15px;
+
+        font-size: 16px;
+
+        color: #202a3b;
+
+    }
+
+
+    .insight-item {
+
+        display: flex;
+
+        gap: 11px;
+
+        padding: 12px 0;
+
+        border-bottom:
+            1px solid
+            rgba(100,110,130,0.10);
+
+        font-size: 12px;
+
+        line-height: 1.6;
+
+        color: #5f6b80;
+
+    }
+
+
+    .insight-item:last-child {
+
+        border-bottom: 0;
+
+    }
+
+
+    .insight-dot {
+
+        min-width: 8px;
+
+        width: 8px;
+
+        height: 8px;
+
+        margin-top: 6px;
+
+        border-radius: 50%;
+
+        background: #6366f1;
+
+    }
+
+
+    .action-dot {
+
+        background: #22c55e;
+
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 1100px) {
+
+        .analytics-kpi-grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+    }
+
+
+    @media (max-width: 800px) {
+
+        .analytics-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+        .analytics-card.full {
+
+            grid-column: auto;
+
+        }
+
+        .insight-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+        .analytics-hero {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 12px;
+
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .advanced-analytics {
+
+            padding: 18px;
+
+        }
+
+        .analytics-kpi-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+        .analytics-hero h1 {
+
+            font-size: 25px;
+
+        }
+
+    }
+
+</style>
+
+
+<div class="advanced-analytics">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="analytics-hero">
+
+        <div>
+
+            <div class="analytics-eyebrow">
+                CUSTOMER RETENTION INTELLIGENCE
+            </div>
+
+            <h1>
+                Advanced Churn Analytics
+            </h1>
+
+            <p>
+                Understand why customers churn and identify
+                actionable retention opportunities.
+            </p>
+
+        </div>
+
+        <div class="live-badge">
+            ● Live Dataset Analysis
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         ERROR
+    ================================================= -->
+
+    {% if error_message %}
+
+    <div class="analytics-error">
+
+        <strong>
+            Analytics Error:
+        </strong>
+
+        {{ error_message }}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         KPI SECTION
+    ================================================= -->
+
+    <div class="analytics-kpi-grid">
+
+
+        <div class="analytics-kpi">
+
+            <div class="analytics-kpi-label">
+                Average Watch Hours
+            </div>
+
+            <div class="analytics-kpi-value">
+                {{ avg_watch_hours }}
+            </div>
+
+            <div class="analytics-kpi-sub">
+                Hours watched per week
+            </div>
+
+        </div>
+
+
+        <div class="analytics-kpi">
+
+            <div class="analytics-kpi-label">
+                Average Login Frequency
+            </div>
+
+            <div class="analytics-kpi-value">
+                {{ avg_login_frequency }}
+            </div>
+
+            <div class="analytics-kpi-sub">
+                Logins per week
+            </div>
+
+        </div>
+
+
+        <div class="analytics-kpi">
+
+            <div class="analytics-kpi-label">
+                Average Satisfaction
+            </div>
+
+            <div class="analytics-kpi-value">
+                {{ avg_satisfaction }}
+            </div>
+
+            <div class="analytics-kpi-sub">
+                Customer satisfaction score
+            </div>
+
+        </div>
+
+
+        <div class="analytics-kpi">
+
+            <div class="analytics-kpi-label">
+                Average Inactive Days
+            </div>
+
+            <div class="analytics-kpi-value">
+                {{ avg_inactive_days }}
+            </div>
+
+            <div class="analytics-kpi-sub">
+                Days since last login
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SECTION 1
+         CHURN DRIVERS
+    ================================================= -->
+
+    <div class="analytics-section-title">
+
+        <h2>
+            Why Are Customers Churning?
+        </h2>
+
+        <p>
+            Churn-associated signals ranked by their
+            relationship with the churn indicator.
+        </p>
+
+    </div>
+
+
+    <div class="analytics-grid">
+
+
+        <div class="analytics-card full">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Churn Drivers
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+
+                Higher values indicate stronger association
+                with the churn indicator in this dataset.
+                This does not imply direct causation.
+
+            </p>
+
+            <div class="chart-box">
+
+                <canvas id="driversChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SECTION 2
+         ENGAGEMENT
+    ================================================= -->
+
+    <div class="analytics-section-title">
+
+        <h2>
+            Customer Engagement
+        </h2>
+
+        <p>
+            Compare customer activity between active
+            and churned segments.
+        </p>
+
+    </div>
+
+
+    <div class="analytics-grid">
+
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    ▶
+                </div>
+
+                <h3>
+                    Engagement vs Churn
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+                Average watch hours and login frequency
+                across customer status.
+            </p>
+
+            <div class="chart-box">
+
+                <canvas id="engagementChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SATISFACTION -->
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    ★
+                </div>
+
+                <h3>
+                    Satisfaction vs Churn
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+                Customer satisfaction distribution across
+                active and churned customers.
+            </p>
+
+            <div class="chart-box">
+
+                <canvas id="satisfactionChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SECTION 3
+         TENURE + PAYMENT
+    ================================================= -->
+
+    <div class="analytics-section-title">
+
+        <h2>
+            Retention & Payment Behavior
+        </h2>
+
+        <p>
+            Identify vulnerable subscription stages and
+            payment-related churn patterns.
+        </p>
+
+    </div>
+
+
+    <div class="analytics-grid">
+
+
+        <!-- TENURE -->
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    ⏳
+                </div>
+
+                <h3>
+                    Subscription Tenure & Churn
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+                Churn rate across different customer
+                subscription stages.
+            </p>
+
+            <div class="chart-box">
+
+                <canvas id="tenureChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT -->
+
+        <div class="analytics-card">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    💳
+                </div>
+
+                <h3>
+                    Payment Health
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+                Distribution of customer payment status.
+            </p>
+
+            <div class="chart-box">
+
+                <canvas id="paymentChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAILED PAYMENT -->
+
+        <div class="analytics-card full">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    ⚠
+                </div>
+
+                <h3>
+                    Failed Payments & Churn
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+                Observed churn rate based on the number
+                of recent failed payments.
+            </p>
+
+            <div class="chart-box">
+
+                <canvas id="paymentChurnChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SECTION 4
+         RISK MATRIX
+    ================================================= -->
+
+    <div class="analytics-section-title">
+
+        <h2>
+            Retention Risk Segmentation
+        </h2>
+
+        <p>
+            Segment customers using engagement and
+            available churn-risk signals.
+        </p>
+
+    </div>
+
+
+    <div class="analytics-grid">
+
+
+        <div class="analytics-card full">
+
+            <div class="analytics-card-header">
+
+                <div class="analytics-card-icon">
+                    ◈
+                </div>
+
+                <h3>
+                    Retention Risk Matrix
+                </h3>
+
+            </div>
+
+            <p class="analytics-card-description">
+                High-risk customers deserve priority retention
+                attention, while low-risk customers can be monitored.
+            </p>
+
+
+            <div class="risk-matrix-wrapper">
+
+                <div class="risk-y-label">
+                    CHURN RISK
+                </div>
+
+
+                <div class="risk-matrix">
+
+
+                    <!-- HIGH RISK + LOW ENGAGEMENT -->
+
+                    <div class="risk-box risk-high-low">
+
+                        <strong>
+                            {{ risk_values[0] }}
+                        </strong>
+
+                        <span>
+                            High Risk<br>
+                            Low Engagement
+                        </span>
+
+                    </div>
+
+
+                    <!-- HIGH RISK + HIGH ENGAGEMENT -->
+
+                    <div class="risk-box risk-high-high">
+
+                        <strong>
+                            {{ risk_values[1] }}
+                        </strong>
+
+                        <span>
+                            High Risk<br>
+                            High Engagement
+                        </span>
+
+                    </div>
+
+
+                    <!-- LOW RISK + LOW ENGAGEMENT -->
+
+                    <div class="risk-box risk-low-low">
+
+                        <strong>
+                            {{ risk_values[2] }}
+                        </strong>
+
+                        <span>
+                            Low Risk<br>
+                            Low Engagement
+                        </span>
+
+                    </div>
+
+
+                    <!-- LOW RISK + HIGH ENGAGEMENT -->
+
+                    <div class="risk-box risk-low-high">
+
+                        <strong>
+                            {{ risk_values[3] }}
+                        </strong>
+
+                        <span>
+                            Low Risk<br>
+                            High Engagement
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="risk-x-label">
+                    CUSTOMER ENGAGEMENT
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SECTION 5
+         INSIGHTS
+    ================================================= -->
+
+    <div class="analytics-section-title">
+
+        <h2>
+            Data-Driven Insights & Actions
+        </h2>
+
+        <p>
+            Automatically generated observations from
+            the current dataset.
+        </p>
+
+    </div>
+
+
+    <div class="insight-grid">
+
+
+        <!-- INSIGHTS -->
+
+        <div class="insight-panel">
+
+            <h3>
+                💡 Key Insights
+            </h3>
+
+
+            {% for insight in insight_messages %}
+
+            <div class="insight-item">
+
+                <div class="insight-dot"></div>
+
+                <div>
+                    {{ insight }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="insight-panel">
+
+            <h3>
+                🎯 Recommended Actions
+            </h3>
+
+
+            {% for action in action_messages %}
+
+            <div class="insight-item">
+
+                <div class="insight-dot action-dot"></div>
+
+                <div>
+                    {{ action }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     CHART.JS
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+
+// =======================================================
+// DATA FROM FLASK
+// =======================================================
+
+const churnDriversLabels =
+    {{ churn_drivers_labels | default([]) | tojson }};
+
+const churnDriversValues =
+    {{ churn_drivers_values | default([]) | tojson }};
+
+
+const engagementLabels =
+    {{ engagement_labels | default([]) | tojson }};
+
+const engagementWatchValues =
+    {{ engagement_watch_values | default([]) | tojson }};
+
+const engagementLoginValues =
+    {{ engagement_login_values | default([]) | tojson }};
+
+
+const satisfactionLabels =
+    {{ satisfaction_labels | default([]) | tojson }};
+
+const satisfactionActiveValues =
+    {{ satisfaction_active_values | default([]) | tojson }};
+
+const satisfactionChurnedValues =
+    {{ satisfaction_churned_values | default([]) | tojson }};
+
+
+const tenureLabels =
+    {{ tenure_labels | default([]) | tojson }};
+
+const tenureValues =
+    {{ tenure_values | default([]) | tojson }};
+
+
+const paymentLabels =
+    {{ payment_labels | default([]) | tojson }};
+
+const paymentValues =
+    {{ payment_values | default([]) | tojson }};
+
+
+const paymentChurnLabels =
+    {{ payment_churn_labels | default([]) | tojson }};
+
+const paymentChurnValues =
+    {{ payment_churn_values | default([]) | tojson }};
+
+
+// =======================================================
+// COMMON
+// =======================================================
+
+const textColor = "#687386";
+
+const gridColor =
+    "rgba(100,110,130,0.10)";
+
+
+const commonOptions = {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+    animation: {
+        duration: 800
+    },
+
+    plugins: {
+
+        legend: {
+            labels: {
+                color: textColor,
+
+                font: {
+                    size: 11
+                }
+            }
+        },
+
+        tooltip: {
+            enabled: true
+        }
+
+    },
+
+    scales: {
+
+        x: {
+
+            grid: {
+                display: false
+            },
+
+            ticks: {
+                color: textColor,
+
+                font: {
+                    size: 11
+                }
+            }
+
+        },
+
+        y: {
+
+            beginAtZero: true,
+
+            grid: {
+                color: gridColor
+            },
+
+            ticks: {
+                color: textColor,
+
+                font: {
+                    size: 11
+                }
+            }
+
+        }
+
+    }
+
+};
+
+
+// =======================================================
+// 1. CHURN DRIVERS
+// =======================================================
+
+new Chart(
+
+    document.getElementById(
+        "driversChart"
+    ),
+
+    {
+
+        type: "bar",
+
+        data: {
+
+            labels:
+                churnDriversLabels,
+
+            datasets: [
+
+                {
+
+                    label:
+                        "Association Score",
+
+                    data:
+                        churnDriversValues,
+
+                    backgroundColor:
+                        "#6366f1",
+
+                    borderRadius:
+                        8,
+
+                    borderSkipped:
+                        false
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            indexAxis:
+                "y",
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label:
+                            function(context) {
+
+                                return (
+                                    " Association: "
+                                    +
+                                    context.raw
+                                    +
+                                    "%"
+                                );
+
+                            }
+
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    beginAtZero:
+                        true,
+
+                    max:
+                        100,
+
+                    grid: {
+                        color:
+                            gridColor
+                    },
+
+                    ticks: {
+
+                        color:
+                            textColor,
+
+                        callback:
+                            function(value) {
+
+                                return value + "%";
+
+                            }
+
+                    }
+
+                },
+
+                y: {
+
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color:
+                            textColor
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+// =======================================================
+// 2. ENGAGEMENT
+// =======================================================
+
+new Chart(
+
+    document.getElementById(
+        "engagementChart"
+    ),
+
+    {
+
+        type: "bar",
+
+        data: {
+
+            labels:
+                engagementLabels,
+
+            datasets: [
+
+                {
+
+                    label:
+                        "Watch Hours / Week",
+
+                    data:
+                        engagementWatchValues,
+
+                    backgroundColor:
+                        "#3b82f6",
+
+                    borderRadius:
+                        8
+
+                },
+
+                {
+
+                    label:
+                        "Login Frequency / Week",
+
+                    data:
+                        engagementLoginValues,
+
+                    backgroundColor:
+                        "#8b5cf6",
+
+                    borderRadius:
+                        8
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            plugins: {
+
+                legend: {
+                    display: true,
+
+                    position:
+                        "bottom"
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+// =======================================================
+// 3. SATISFACTION
+// =======================================================
+
+new Chart(
+
+    document.getElementById(
+        "satisfactionChart"
+    ),
+
+    {
+
+        type: "bar",
+
+        data: {
+
+            labels:
+                satisfactionLabels,
+
+            datasets: [
+
+                {
+
+                    label:
+                        "Active",
+
+                    data:
+                        satisfactionActiveValues,
+
+                    backgroundColor:
+                        "#22c55e",
+
+                    borderRadius:
+                        7
+
+                },
+
+                {
+
+                    label:
+                        "Churned",
+
+                    data:
+                        satisfactionChurnedValues,
+
+                    backgroundColor:
+                        "#ef4444",
+
+                    borderRadius:
+                        7
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            plugins: {
+
+                legend: {
+
+                    display: true,
+
+                    position:
+                        "bottom"
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+// =======================================================
+// 4. TENURE
+// =======================================================
+
+new Chart(
+
+    document.getElementById(
+        "tenureChart"
+    ),
+
+    {
+
+        type: "line",
+
+        data: {
+
+            labels:
+                tenureLabels,
+
+            datasets: [
+
+                {
+
+                    label:
+                        "Churn Rate",
+
+                    data:
+                        tenureValues,
+
+                    borderColor:
+                        "#f97316",
+
+                    backgroundColor:
+                        "rgba(249,115,22,0.12)",
+
+                    fill:
+                        true,
+
+                    tension:
+                        0.35,
+
+                    pointRadius:
+                        5,
+
+                    pointHoverRadius:
+                        7
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label:
+                            function(context) {
+
+                                return (
+                                    " Churn Rate: "
+                                    +
+                                    context.raw
+                                    +
+                                    "%"
+                                );
+
+                            }
+
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color:
+                            textColor
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero:
+                        true,
+
+                    max:
+                        100,
+
+                    grid: {
+                        color:
+                            gridColor
+                    },
+
+                    ticks: {
+
+                        color:
+                            textColor,
+
+                        callback:
+                            function(value) {
+
+                                return value + "%";
+
+                            }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+// =======================================================
+// 5. PAYMENT HEALTH
+// =======================================================
+
+new Chart(
+
+    document.getElementById(
+        "paymentChart"
+    ),
+
+    {
+
+        type: "doughnut",
+
+        data: {
+
+            labels:
+                paymentLabels,
+
+            datasets: [
+
+                {
+
+                    data:
+                        paymentValues,
+
+                    backgroundColor: [
+
+                        "#3b82f6",
+
+                        "#22c55e",
+
+                        "#f59e0b",
+
+                        "#ef4444",
+
+                        "#8b5cf6",
+
+                        "#06b6d4"
+
+                    ],
+
+                    borderWidth:
+                        3,
+
+                    borderColor:
+                        "#ffffff",
+
+                    hoverOffset:
+                        8
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive:
+                true,
+
+            maintainAspectRatio:
+                false,
+
+            cutout:
+                "62%",
+
+            plugins: {
+
+                legend: {
+
+                    display:
+                        true,
+
+                    position:
+                        "bottom",
+
+                    labels: {
+
+                        usePointStyle:
+                            true,
+
+                        padding:
+                            14,
+
+                        color:
+                            textColor
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+// =======================================================
+// 6. FAILED PAYMENTS
+// =======================================================
+
+new Chart(
+
+    document.getElementById(
+        "paymentChurnChart"
+    ),
+
+    {
+
+        type: "line",
+
+        data: {
+
+            labels:
+                paymentChurnLabels,
+
+            datasets: [
+
+                {
+
+                    label:
+                        "Churn Rate",
+
+                    data:
+                        paymentChurnValues,
+
+                    borderColor:
+                        "#ef4444",
+
+                    backgroundColor:
+                        "rgba(239,68,68,0.10)",
+
+                    fill:
+                        true,
+
+                    tension:
+                        0.35,
+
+                    pointRadius:
+                        6,
+
+                    pointHoverRadius:
+                        8
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label:
+                            function(context) {
+
+                                return (
+                                    " Churn Rate: "
+                                    +
+                                    context.raw
+                                    +
+                                    "%"
+                                );
+
+                            }
+
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color:
+                            textColor
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero:
+                        true,
+
+                    max:
+                        100,
+
+                    grid: {
+                        color:
+                            gridColor
+                    },
+
+                    ticks: {
+
+                        color:
+                            textColor,
+
+                        callback:
+                            function(value) {
+
+                                return value + "%";
+
+                            }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+{% endblock %}

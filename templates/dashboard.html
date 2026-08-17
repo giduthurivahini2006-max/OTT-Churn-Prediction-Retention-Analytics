@@ -1,0 +1,874 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | OTT Churn Analytics{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper dashboard-page">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <div class="eyebrow">
+                CUSTOMER RETENTION INTELLIGENCE
+            </div>
+
+            <h1>
+                Welcome to OTT Analytics 👋
+            </h1>
+
+            <p>
+                Monitor customer activity, churn risk and retention insights.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('prediction.prediction') }}"
+           class="primary-btn">
+
+            ✨ New Prediction
+
+        </a>
+
+    </div>
+
+
+    <!-- ================= KPI CARDS ================= -->
+
+    <div class="kpi-grid">
+
+        <!-- TOTAL -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon purple">
+                👥
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    Total Customers
+                </span>
+
+                <strong>
+                    {{ total_customers }}
+                </strong>
+
+                <small>
+                    ↑ Customer database
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVE -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon blue">
+                ✓
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    Active Customers
+                </span>
+
+                <strong>
+                    {{ active_customers }}
+                </strong>
+
+                <small>
+                    ● Low churn segment
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHURNED -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon red">
+                ↗
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    Churned Customers
+                </span>
+
+                <strong>
+                    {{ churned_customers }}
+                </strong>
+
+                <small>
+                    ● Requires attention
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHURN RATE -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon cyan">
+                %
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    Churn Rate
+                </span>
+
+                <strong>
+                    {{ churn_rate }}%
+                </strong>
+
+                <small>
+                    Overall rate
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVG PROBABILITY -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon violet">
+                ◔
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    Average Churn Probability
+                </span>
+
+                <strong>
+                    {{ avg_churn_probability }}%
+                </strong>
+
+                <small>
+                    Model risk indicator
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- HIGH RISK -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon orange">
+                ⚠
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    High Risk Customers
+                </span>
+
+                <strong>
+                    {{ high_risk_customers }}
+                </strong>
+
+                <small>
+                    Needs retention action
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREDICTIONS -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-icon green">
+                ↻
+            </div>
+
+            <div class="kpi-content">
+
+                <span>
+                    Recent Predictions
+                </span>
+
+                <strong>
+                    {{ recent_predictions }}
+                </strong>
+
+                <small>
+                    AI prediction activity
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CHART ROW ================= -->
+
+    <div class="chart-grid">
+
+
+        <!-- ================= CUSTOMER TENURE ================= -->
+
+        <div class="chart-card large-chart">
+
+            <div class="chart-heading">
+
+                <div>
+
+                    <h2>
+                        Churn by Customer Tenure
+                    </h2>
+
+                    <p>
+                        Churn pattern based on subscription tenure
+                    </p>
+
+                </div>
+
+                <span class="chart-badge">
+                    Retention Insight
+                </span>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="tenureChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= OTT PLATFORM ================= -->
+
+        <div class="chart-card">
+
+            <div class="chart-heading">
+
+                <div>
+
+                    <h2>
+                        Churn by OTT Platform
+                    </h2>
+
+                    <p>
+                        Platform-wise churn comparison
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="platformChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= SUBSCRIPTION PLAN ================= -->
+
+        <div class="chart-card">
+
+            <div class="chart-heading">
+
+                <div>
+
+                    <h2>
+                        Subscription Plan
+                    </h2>
+
+                    <p>
+                        Churn across subscription plans
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="planChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= AGE GROUP ================= -->
+
+        <div class="chart-card">
+
+            <div class="chart-heading">
+
+                <div>
+
+                    <h2>
+                        Churn by Age Group
+                    </h2>
+
+                    <p>
+                        Age-based customer churn pattern
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="ageChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= QUICK ACTIONS ================= -->
+
+    <div class="quick-section">
+
+        <div class="section-title">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+            <p>
+                Manage your customer retention analytics platform.
+            </p>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <!-- AI PREDICTION -->
+
+            <a href="{{ url_for('prediction.prediction') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h3>
+                        AI Churn Prediction
+                    </h3>
+
+                    <p>
+                        Predict customer churn risk using the trained ML model.
+                    </p>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- CUSTOMER MANAGEMENT -->
+
+            <a href="{{ url_for('customers.customers') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    👥
+                </div>
+
+                <div>
+
+                    <h3>
+                        Customer Management
+                    </h3>
+
+                    <p>
+                        View and analyze customer records and churn status.
+                    </p>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- ADVANCED ANALYTICS -->
+
+            <a href="{{ url_for('analytics.analytics') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    📊
+                </div>
+
+                <div>
+
+                    <h3>
+                        Advanced Analytics
+                    </h3>
+
+                    <p>
+                        Explore platform, plan, age and engagement analytics.
+                    </p>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- REPORTS -->
+
+            <a href="{{ url_for('reports.reports') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    📄
+                </div>
+
+                <div>
+
+                    <h3>
+                        Reports
+                    </h3>
+
+                    <p>
+                        View churn reports and download customer analytics.
+                    </p>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= RETENTION INSIGHT ================= -->
+
+    <div class="insight-card">
+
+        <div class="insight-icon">
+            💡
+        </div>
+
+        <div>
+
+            <h2>
+                Retention Insight
+            </h2>
+
+            <p>
+
+                Your current customer churn rate is
+                <strong>{{ churn_rate }}%</strong>.
+
+                Focus on high-risk customers and improve engagement
+                to reduce customer churn.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CHART.JS ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+
+/* ======================================
+   CUSTOMER TENURE
+====================================== */
+
+new Chart(
+
+    document.getElementById("tenureChart"),
+
+    {
+
+        type: "bar",
+
+        data: {
+
+            labels:
+                {{ tenure_labels|default([])|tojson }},
+
+            datasets: [{
+
+                label: "Churned Customers",
+
+                data:
+                    {{ tenure_values|default([])|tojson }},
+
+                backgroundColor: "#8b5cf6",
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                },
+
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label: function(context) {
+
+                            return (
+                                " Churned Customers: "
+                                + context.parsed.y
+                            );
+
+                        }
+
+                    }
+
+                }
+
+            },
+
+
+            scales: {
+
+                x: {
+
+                    title: {
+
+                        display: true,
+
+                        text: "Subscription Tenure"
+
+                    }
+
+                },
+
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        precision: 0
+
+                    },
+
+                    title: {
+
+                        display: true,
+
+                        text: "Churned Customers"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+
+/* ======================================
+   OTT PLATFORM
+====================================== */
+
+new Chart(
+
+    document.getElementById("platformChart"),
+
+    {
+
+        type: "bar",
+
+
+        data: {
+
+            labels:
+                {{ platform_labels|default([])|tojson }},
+
+
+            datasets: [{
+
+                label: "Churned Customers",
+
+                data:
+                    {{ platform_values|default([])|tojson }},
+
+
+                backgroundColor: "#6366f1",
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            },
+
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+
+/* ======================================
+   SUBSCRIPTION PLAN
+====================================== */
+
+new Chart(
+
+    document.getElementById("planChart"),
+
+    {
+
+        type: "bar",
+
+
+        data: {
+
+            labels:
+                {{ plan_labels|default([])|tojson }},
+
+
+            datasets: [{
+
+                label: "Churned Customers",
+
+                data:
+                    {{ plan_values|default([])|tojson }},
+
+
+                backgroundColor: "#06b6d4",
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            },
+
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+
+/* ======================================
+   AGE GROUP
+====================================== */
+
+new Chart(
+
+    document.getElementById("ageChart"),
+
+    {
+
+        type: "line",
+
+
+        data: {
+
+            labels:
+                {{ age_labels|default([])|tojson }},
+
+
+            datasets: [{
+
+                label: "Churned Customers",
+
+                data:
+                    {{ age_values|default([])|tojson }},
+
+
+                borderColor: "#8b5cf6",
+
+                backgroundColor:
+                    "rgba(139,92,246,0.12)",
+
+                fill: true,
+
+                tension: 0.4,
+
+                pointRadius: 5
+
+            }]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            },
+
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+</script>
+
+{% endblock %}
